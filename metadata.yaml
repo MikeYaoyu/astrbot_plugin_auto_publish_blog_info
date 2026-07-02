@@ -2,5 +2,5 @@ name: astrbot_plugin_auto_publish_blog_info
 display_name: Halo 博客周报自动发布
 desc: 获取 Halo 文章、瞬间和评论统计，可选使用 AstrBot AI 润色，并发布到 Halo 瞬间。
 version: v1.0.0
-author: jiang
-repo: ""
+author: MikeYaoyu
+repo: "https://github.com/MikeYaoyu/astrbot_plugin_auto_publish_blog_info"
