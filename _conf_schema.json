@@ -1,0 +1,117 @@
+{
+  "halo_url": {
+    "description": "Halo 站点地址",
+    "type": "string",
+    "hint": "例如 https://blog.example.com，不要填写末尾斜杠。",
+    "obvious_hint": true,
+    "default": ""
+  },
+  "halo_token": {
+    "description": "Halo 个人令牌",
+    "type": "string",
+    "hint": "建议使用专门的低权限 Halo 用户创建 pat_ 开头的个人令牌。",
+    "obvious_hint": true,
+    "default": ""
+  },
+  "halo_owner": {
+    "description": "Halo 瞬间作者用户名",
+    "type": "string",
+    "hint": "这里填写 Halo 用户的唯一用户名。瞬间显示的昵称和头像取自该用户在 Halo 中的个人资料。",
+    "obvious_hint": true,
+    "default": ""
+  },
+  "report_author": {
+    "description": "周报正文中的作者名称",
+    "type": "string",
+    "hint": "仅用于“某某周报”的正文标题，可与 Halo 用户昵称不同。",
+    "default": "Blog Bot"
+  },
+  "moment_tags": {
+    "description": "瞬间标签",
+    "type": "list",
+    "hint": "填写 Halo 瞬间插件中已有的标签名称。",
+    "default": [
+      "Bot"
+    ]
+  },
+  "completed_items": {
+    "description": "周报完成事项",
+    "type": "list",
+    "hint": "这些内容会显示在“完成事项”区域，也可提供给 AI 生成简短总结。",
+    "default": [
+      "博客数据周报发布",
+      "评论数据检查",
+      "系统健康检查"
+    ]
+  },
+  "default_quote": {
+    "description": "默认本周寄语",
+    "type": "string",
+    "default": "静待花开"
+  },
+  "default_closing": {
+    "description": "默认结尾",
+    "type": "string",
+    "default": "下周继续认真记录"
+  },
+  "enable_ai": {
+    "description": "默认启用 AstrBot AI 润色",
+    "type": "bool",
+    "hint": "关闭时完全使用固定模板；命令和未来计划仍可按次覆盖。",
+    "default": false
+  },
+  "ai_provider": {
+    "description": "AI 模型提供商",
+    "type": "string",
+    "_special": "select_provider",
+    "hint": "留空时使用触发命令或未来计划的当前会话模型。",
+    "default": ""
+  },
+  "ai_style": {
+    "description": "AI 文案风格",
+    "type": "string",
+    "options": [
+      "温暖简洁",
+      "正式专业",
+      "轻松活泼",
+      "极简克制"
+    ],
+    "default": "温暖简洁"
+  },
+  "ai_custom_prompt": {
+    "description": "AI 额外要求",
+    "type": "text",
+    "hint": "AI 只负责标题外的引言、观察、寄语和结尾，程序不会允许 AI 修改统计数字。",
+    "default": ""
+  },
+  "ai_failure_policy": {
+    "description": "AI 调用失败时",
+    "type": "string",
+    "options": [
+      "fallback",
+      "abort"
+    ],
+    "labels": [
+      "回退到固定模板",
+      "取消发布"
+    ],
+    "default": "fallback"
+  },
+  "allow_force_publish": {
+    "description": "允许未来计划强制重复发布",
+    "type": "bool",
+    "hint": "默认关闭。关闭后同一自然周只能发布一次，避免未来计划重试产生重复瞬间。",
+    "default": false
+  },
+  "request_timeout": {
+    "description": "Halo API 超时秒数",
+    "type": "int",
+    "default": 20
+  },
+  "verify_ssl": {
+    "description": "校验 Halo HTTPS 证书",
+    "type": "bool",
+    "hint": "正式环境建议保持开启。",
+    "default": true
+  }
+}
