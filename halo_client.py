@@ -8,7 +8,11 @@ from uuid import uuid4
 
 import aiohttp
 
-from blog_report import BlogStats, WeekWindow, is_in_window
+if __package__:
+    from .blog_report import BlogStats, WeekWindow, is_in_window
+else:
+    # 兼容从插件源码目录直接运行测试。
+    from blog_report import BlogStats, WeekWindow, is_in_window
 
 
 POSTS_PATH = "/apis/content.halo.run/v1alpha1/posts"

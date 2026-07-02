@@ -8,17 +8,31 @@ from astrbot.api import AstrBotConfig, logger
 from astrbot.api.event import AstrMessageEvent, filter
 from astrbot.api.star import Context, Star, register
 
-from blog_report import (
-    AISections,
-    CHINA_TIMEZONE,
-    build_ai_prompt,
-    build_report,
-    current_week_window,
-    normalize_ai_mode,
-    parse_ai_sections,
-    report_to_html,
-)
-from halo_client import HaloAPIError, HaloClient
+if __package__:
+    from .blog_report import (
+        AISections,
+        CHINA_TIMEZONE,
+        build_ai_prompt,
+        build_report,
+        current_week_window,
+        normalize_ai_mode,
+        parse_ai_sections,
+        report_to_html,
+    )
+    from .halo_client import HaloAPIError, HaloClient
+else:
+    # 兼容直接运行源码进行本地检查；AstrBot 安装后走上面的包内相对导入。
+    from blog_report import (
+        AISections,
+        CHINA_TIMEZONE,
+        build_ai_prompt,
+        build_report,
+        current_week_window,
+        normalize_ai_mode,
+        parse_ai_sections,
+        report_to_html,
+    )
+    from halo_client import HaloAPIError, HaloClient
 
 
 class ReportAlreadyPublished(RuntimeError):
