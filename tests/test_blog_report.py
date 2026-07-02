@@ -7,6 +7,7 @@ from blog_report import (
     BlogStats,
     build_report,
     current_week_window,
+    has_explicit_publish_intent,
     normalize_ai_mode,
     parse_ai_sections,
     report_to_html,
@@ -50,6 +51,17 @@ class BlogReportTests(unittest.TestCase):
         self.assertTrue(normalize_ai_mode("true", False))
         self.assertFalse(normalize_ai_mode("noai", True))
         self.assertTrue(normalize_ai_mode("default", True))
+
+    def test_publish_intent_requires_explicit_action(self):
+        self.assertTrue(
+            has_explicit_publish_intent(
+                "调用 publish_blog_weekly_report，生成并发布本周博客周报"
+            )
+        )
+        self.assertTrue(has_explicit_publish_intent("请发布本周博客周报"))
+        self.assertFalse(has_explicit_publish_intent("你好"))
+        self.assertFalse(has_explicit_publish_intent("如何发布博客周报？"))
+        self.assertFalse(has_explicit_publish_intent("暂不发布本周博客周报"))
 
 
 if __name__ == "__main__":

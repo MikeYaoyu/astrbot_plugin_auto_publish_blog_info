@@ -11,6 +11,17 @@ from zoneinfo import ZoneInfo
 
 CHINA_TIMEZONE = ZoneInfo("Asia/Shanghai")
 
+PUBLISH_INTENT_MARKERS = (
+    "publish_blog_weekly_report",
+    "发布博客周报",
+    "发布本周博客周报",
+    "发布本周周报",
+    "生成并发布博客周报",
+    "生成并发布本周周报",
+)
+PUBLISH_CANCEL_MARKERS = ("不要发布", "别发布", "取消发布", "暂不发布")
+PUBLISH_QUESTION_MARKERS = ("怎么", "如何", "为什么", "是什么", "可以吗", "能否", "？", "?")
+
 
 @dataclass(frozen=True)
 class WeekWindow:
@@ -45,6 +56,16 @@ class AISections:
     insight: str = ""
     quote: str = ""
     closing: str = ""
+
+
+def has_explicit_publish_intent(message: str | None) -> bool:
+    """Return whether a message explicitly asks to publish the weekly report."""
+    normalized = re.sub(r"\s+", "", str(message or "")).lower()
+    if not any(marker in normalized for marker in PUBLISH_INTENT_MARKERS):
+        return False
+    if any(marker in normalized for marker in PUBLISH_CANCEL_MARKERS):
+        return False
+    return not any(marker in normalized for marker in PUBLISH_QUESTION_MARKERS)
 
 
 def current_week_window(now: datetime | None = None) -> WeekWindow:

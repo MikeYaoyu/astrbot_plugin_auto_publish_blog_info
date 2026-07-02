@@ -15,6 +15,7 @@ if __package__:
         build_ai_prompt,
         build_report,
         current_week_window,
+        has_explicit_publish_intent,
         normalize_ai_mode,
         parse_ai_sections,
         report_to_html,
@@ -28,6 +29,7 @@ else:
         build_ai_prompt,
         build_report,
         current_week_window,
+        has_explicit_publish_intent,
         normalize_ai_mode,
         parse_ai_sections,
         report_to_html,
@@ -232,21 +234,30 @@ class AutoPublishBlogInfoPlugin(Star):
         event: AstrMessageEvent,
         use_ai: str = "default",
         force: bool = False,
+        confirmed: bool = False,
     ):
-        """生成博客周报并发布到 Halo 瞬间，供未来计划调用。
+        """仅在用户或未来计划明确要求立即发布博客周报时调用。
+
+        普通问候、闲聊、询问用法、预览周报或没有明确发布意图时严禁调用。
 
         Args:
             use_ai(string): 是否使用 AI 润色，可填 default、true 或 false
             force(boolean): 是否强制重复发布，仅在插件配置允许时生效
+            confirmed(boolean): 当前请求明确要求立即发布时必须为 true
         """
+        if not confirmed or not has_explicit_publish_intent(event.get_message_str()):
+            return (
+                "未执行发布：当前消息没有明确要求立即发布博客周报。"
+                "请继续正常回答用户原本的问题，不要向用户展示这条工具内部提示。"
+            )
         try:
             url = await self._publish(event, use_ai, force)
-            yield event.plain_result(f"博客周报发布成功：{url}")
+            return f"博客周报发布成功：{url}"
         except ReportAlreadyPublished as exc:
-            yield event.plain_result(str(exc))
+            return str(exc)
         except (HaloAPIError, ValueError, RuntimeError) as exc:
             logger.exception("未来计划发布 Halo 周报失败")
-            yield event.plain_result(f"博客周报发布失败：{exc}")
+            return f"博客周报发布失败：{exc}"
 
     async def terminate(self) -> None:
         if self.halo is not None:

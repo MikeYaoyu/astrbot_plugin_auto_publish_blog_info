@@ -68,17 +68,22 @@ AI 参数含义：
 插件向 AstrBot 注册了 `publish_blog_weekly_report` Tool。未来计划可以使用：
 
 ```text
-调用 publish_blog_weekly_report，use_ai 使用 default，生成并发布本周博客周报。
+调用 publish_blog_weekly_report，confirmed 使用 true，use_ai 使用 default，
+生成并发布本周博客周报。
 ```
 
 如需明确启用 AI：
 
 ```text
-调用 publish_blog_weekly_report，use_ai 使用 true，生成并发布本周博客周报。
+调用 publish_blog_weekly_report，confirmed 使用 true，use_ai 使用 true，
+生成并发布本周博客周报。
 ```
 
 Tool 的 `force` 参数只有在配置中启用 `allow_force_publish` 后才允许绕过重复
 发布保护，建议保持关闭。
+
+Tool 只接受明确要求立即发布的消息，并要求 `confirmed=true`。普通聊天、
+询问发布方法和预览请求不会执行发布；普通指令不受这项检查影响。
 
 ## AI 安全边界
 
